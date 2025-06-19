@@ -1,0 +1,606 @@
+/* Global Styles */
+:root {
+    --primary-color-start: rgb(63, 95, 238);
+    --primary-color-end: rgb(79, 70, 229);
+    --primary-gradient: linear-gradient(90deg, var(--primary-color-start), var(--primary-color-end));
+    --text-primary: #1f2a44;
+    --text-secondary: #374151;
+    --text-muted: #6b7280;
+    --bg-light: #f9fafb;
+    --bg-lighter: #f3f4f6;
+    --card-bg: white;
+    --border-color: rgba(229, 231, 235, 0.7); /* Slightly more visible */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 6px 12px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.1);
+    --border-radius-md: 0.75rem; /* 12px */
+    --border-radius-lg: 1.25rem; /* 20px */
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Page Container */
+.dashboard-page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-light); /* Simpler background */
+}
+
+/* Loading State Container */
+.loading-state-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.loading-spinner {
+    color: var(--primary-color-end);
+    animation: spin 1.2s linear infinite;
+    margin-bottom: 1.5rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Navbar */
+.dashboard-navbar {
+    background: rgba(255, 255, 255, 0.9); /* Slightly less opaque */
+    backdrop-filter: blur(12px);
+    padding: 1.25rem 2.5rem; /* Adjusted padding */
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-logo {
+    font-size: 1.875rem; /* Slightly adjusted */
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    letter-spacing: -0.025em; /* Fine-tuned spacing */
+    transition: opacity 0.2s ease;
+}
+.navbar-logo:hover {
+    opacity: 0.85;
+}
+
+.navbar-user-section {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem; /* Adjusted gap */
+}
+
+.user-greeting {
+    font-size: 0.95rem; /* Adjusted size */
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.user-greeting strong {
+    font-weight: 600; /* Less bold */
+    color: var(--text-primary);
+}
+
+.user-avatar {
+    width: 30px; /* Slightly smaller */
+    height: 30px;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.logout-action-button {
+    background: transparent;
+    color: var(--primary-color-end);
+    border: 2px solid var(--primary-color-end);
+    padding: 0.6rem 1.25rem; /* Adjusted padding */
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.logout-action-button:hover {
+    background: var(--primary-color-end);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+}
+
+.logout-action-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+}
+
+/* Main Content */
+.dashboard-main-area {
+    flex-grow: 1;
+    padding: 3rem 2rem; /* Adjusted padding */
+    max-width: 1300px; /* Slightly adjusted max-width */
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.page-header {
+    margin-bottom: 2.5rem; /* Adjusted margin */
+    text-align: center;
+}
+
+.page-title {
+    font-size: 2.25rem; /* Adjusted size */
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.025em;
+}
+
+.page-subtitle {
+    font-size: 1.05rem; /* Adjusted size */
+    color: var(--text-muted);
+    margin-top: 0.6rem;
+    font-weight: 400;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Application Grid */
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* Adjusted minmax */
+    gap: 1.75rem; /* Adjusted gap */
+}
+
+.app-card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    cursor: pointer; /* Make the whole card clickable */
+}
+
+.app-card:hover {
+    transform: translateY(-6px); /* Slightly less lift */
+    box-shadow: var(--shadow-lg);
+}
+.app-card:focus-within { /* For keyboard navigation */
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25), var(--shadow-lg);
+    transform: translateY(-6px);
+}
+
+
+.app-card-icon-wrapper {
+    padding: 1.75rem; /* Icon padding for top section */
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Removed fixed height/width, let padding define it with aspect ratio or content */
+}
+
+.app-card-icon-wrapper svg {
+    width: 36px; /* Slightly larger icons */
+    height: 36px;
+    color: white;
+}
+
+.app-card-content {
+    padding: 1.75rem; /* Content padding */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-card-title {
+    font-size: 1.5rem; /* Adjusted size */
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0; /* Margin bottom */
+}
+
+.app-card-description {
+    font-size: 0.95rem; /* Adjusted size */
+    color: var(--text-muted);
+    line-height: 1.65;
+    flex-grow: 1;
+    margin-bottom: 1.5rem;
+}
+
+.app-card-footer {
+    padding: 0 1.75rem 1.75rem; /* Footer padding */
+    margin-top: auto; /* Pushes footer to bottom */
+}
+
+.app-access-text {
+    display: inline-block; /* To allow padding and better alignment */
+    color: var(--primary-color-end);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.app-card:hover .app-access-text {
+    color: var(--primary-color-start);
+    /* transform: translateX(4px); Optional: slight move on hover */
+}
+
+/* No Apps State */
+.no-apps-container {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    margin-top: 2rem;
+}
+
+.no-apps-icon {
+    color: var(--primary-color-end);
+    margin-bottom: 1.5rem;
+    width: 2.5rem;  /* 40px - Adjust as needed */
+    height: 2.5rem; /* 40px - Adjust as needed */
+}
+.no-apps-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.no-apps-message {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.contact-support-button {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    border: none;
+    padding: 0.8rem 1.75rem;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease-in-out;
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-support-button:hover {
+    opacity: 0.9;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+.contact-support-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+}
+
+
+/* Footer */
+.dashboard-page-footer {
+    text-align: center;
+    padding: 1.75rem 2rem; /* Adjusted padding */
+    background: transparent; /* No distinct background, blends with page */
+    color: var(--text-muted);
+    font-size: 0.9rem; /* Adjusted size */
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+    font-weight: 400; /* Lighter weight */
+}
+
+/* Responsive Adjustments for Navbar and Grid */
+@media (max-width: 767px) {
+    .dashboard-navbar {
+        padding: 1rem 1.5rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .navbar-logo {
+        font-size: 1.75rem;
+    }
+    .user-greeting {
+        font-size: 0.9rem; /* Keep greeting if space allows or hide based on preference */
+        /* display: none; */ /* Option to hide on very small screens */
+    }
+    .logout-action-button {
+        width: 100%;
+        text-align: center; /* Center text if button becomes full width */
+    }
+    .dashboard-main-area {
+        padding: 2rem 1rem;
+    }
+    .page-title {
+        font-size: 2rem;
+    }
+    .page-subtitle {
+        font-size: 1rem;
+    }
+    .applications-grid {
+        grid-template-columns: 1fr; /* Stack cards */
+        gap: 1.5rem;
+    }
+    .app-card-icon-wrapper {
+        padding: 1.5rem;
+    }
+    .app-card-content, .app-card-footer {
+        padding: 1.5rem;
+    }
+}
+
+/* src/Dashboard/Dashboard.css */
+/* ... (your existing styles) ... */
+
+.admin-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-right: 1rem; /* Space from user greeting */
+  color: #4b5563; /* Adjust as needed */
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.admin-action-link:hover {
+  background-color: #f3f4f6; /* Light hover background */
+  color: #1f2937;
+}
+.admin-action-link .w-6 { /* Adjust icon size if needed */
+  width: 1.25rem; /* Example size */
+  height: 1.25rem;
+}
+/* src/Dashboard/Dashboard.css */
+/* ... (your existing dashboard styles) ... */
+
+.dashboard-navbar {
+  /* ... (your existing navbar styles) ... */
+  display: flex;
+  align-items: center; /* Ensure vertical alignment of items */
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem; /* Adjust padding as needed */
+  background-color: #ffffff; /* Or your navbar background color */
+  border-bottom: 1px solid #e5e7eb; /* Example border */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05); /* Subtle shadow */
+}
+
+.navbar-logo {
+  /* ... (your existing logo styles) ... */
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1f2937; /* Example color */
+  text-decoration: none;
+}
+
+.navbar-user-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Consistent gap between all items in this section */
+}
+
+/* --- Styling for the "Assign Apps" Link/Button --- */
+.admin-action-link {
+  display: inline-flex; /* Allows icon and text to be side-by-side */
+  align-items: center; /* Vertically aligns icon and text */
+  gap: 0.4rem; /* Space between icon and text */
+  padding: 0.5rem 0.875rem; /* Vertical and horizontal padding */
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500; /* Medium weight */
+  color: #4b5563; /* A professional medium gray */
+  text-decoration: none;
+  border-radius: 6px; /* Rounded corners */
+  background-color: transparent; /* Default transparent background */
+  border: 1px solid transparent; /* For consistent sizing, can be #e5e7eb for subtle border */
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-action-link:hover {
+  background-color: #f3f4f6; /* Very light gray on hover */
+  color: #1f2937; /* Darker text on hover */
+  border-color: #e5e7eb; /* Show a subtle border on hover if desired */
+}
+
+.admin-action-link:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4); /* Focus ring similar to Bootstrap */
+}
+
+.admin-action-link svg { /* Styles the Heroicon within the link */
+  width: 1.125rem; /* Approx 18px */
+  height: 1.125rem;
+  /* color: #6b7280; */ /* Icon color can be inherited or set specifically */
+}
+
+/* --- Existing User Greeting and Logout Button Styles (ensure they work well with the new link) --- */
+.user-greeting {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #374151;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #007bff; /* Example primary color */
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.user-info-text {
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+.user-info-text strong {
+  font-weight: 600;
+}
+.user-role-display {
+  display: block; /* Or inline-block */
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-left: 0.25rem; /* If next to name */
+}
+
+.logout-action-button {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #007bff; /* Primary color for contrast */
+  background-color: transparent;
+  border: 1px solid #007bff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.logout-action-button:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+/* --- Paste this at the end of your Dashboard.css file --- */
+
+/* Skeleton Loader General Styles */
+.skeleton-block, .skeleton-line {
+  background-color: #e2e8f0; /* A light, neutral grey */
+  border-radius: 4px; /* Softly rounded corners for placeholders */
+  position: relative;
+  overflow: hidden; /* This is crucial to contain the shimmer effect */
+}
+
+/* The Shimmer Effect */
+.skeleton-block::after, .skeleton-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* --- Specific Skeleton Element Sizing --- */
+
+/* Mimics the page header */
+.skeleton-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.title-skeleton {
+  height: 2.25rem; /* Matches .page-title font size */
+  width: 60%;
+  max-width: 450px;
+}
+
+.subtitle-skeleton {
+  height: 1.05rem; /* Matches .page-subtitle font size */
+  width: 80%;
+  max-width: 600px;
+}
+
+/* Mimics the app card */
+.skeleton-card {
+  cursor: default;
+  pointer-events: none; /* Disable clicking/hovering on skeleton */
+}
+
+.skeleton-card:hover {
+  transform: none; /* Disable hover effects */
+  box-shadow: var(--shadow-md);
+}
+
+.icon-skeleton {
+  height: 90px; /* Approximate height of the icon wrapper */
+  border-radius: 0; /* Match the real card's top section */
+}
+
+.heading-skeleton {
+  height: 1.5rem; /* Matches .app-card-title */
+  width: 70%;
+  margin-bottom: 0.75rem;
+}
+
+.skeleton-card .skeleton-line {
+  height: 0.95rem; /* Matches .app-card-description */
+  margin-bottom: 0.5rem;
+}
+
+.short-skeleton {
+  width: 50%; /* Make the last line of "text" shorter */
+}
+
+.link-skeleton {
+  height: 0.95rem; /* Matches .app-access-text */
+  width: 40%;
+}

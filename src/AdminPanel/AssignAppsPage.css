@@ -1,0 +1,350 @@
+/* src/Admin/AssignAppsPage.css */
+
+/* --- Page Container & Loading/Error States --- */
+.assign-apps-page-container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #f9fafb; /* Very light gray background for the whole page */
+}
+
+.assign-apps-page-loading-container,
+.assign-apps-page.error-container { /* Add .error-container to the root div in JSX for this styling */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 150px); /* Significant height for full-page states */
+    text-align: center;
+    padding: 2rem;
+    background-color: #fff; /* White background for loading/error content area */
+    border-radius: 8px; /* Optional: if you want these states card-like */
+}
+
+.loading-spinner-icon {
+    width: 3rem; /* 48px */
+    height: 3rem;
+    color: #007bff; /* Primary blue */
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+.error-icon-large {
+    width: 3.5rem; /* 56px */
+    height: 3.5rem;
+    color: #dc3545; /* Standard error red */
+    margin-bottom: 1rem;
+}
+
+.error-container h2 {
+    font-size: 1.5rem; /* Approx 24px */
+    color: #374151; /* Dark gray */
+    margin-bottom: 0.5rem;
+}
+
+.error-container p {
+    color: #6b7280; /* Medium gray */
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.button-primary-alt { /* For "Back to Dashboard" on error page */
+    display: inline-block; /* Make it behave like a button */
+    padding: 0.625rem 1.5rem; /* 10px 24px */
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+.button-primary-alt:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --- Page Header (Back Button + Title Group) --- */
+.assign-apps-header {
+    display: flex;
+    flex-direction: column; /* Stacks "Back" link above title/subtitle */
+    align-items: flex-start; /* Aligns both to the left */
+    margin-bottom: 2.5rem; /* Space below the entire header block */
+}
+
+.back-to-dashboard-link {
+    display: inline-flex; /* To align icon and text */
+    align-items: center;
+    gap: 0.5rem; /* Space between icon and text */
+    color: #007bff; /* Primary link color */
+    text-decoration: none;
+    font-size: 0.9rem; /* Approx 14.4px */
+    font-weight: 500;
+    margin-bottom: 1rem; /* Space between this link and the title group below */
+    padding: 0.25rem 0; /* Subtle vertical padding for click area */
+    transition: color 0.15s ease;
+}
+.back-to-dashboard-link:hover {
+    color: #0056b3; /* Darker on hover */
+}
+.back-to-dashboard-link .icon { /* For the ArrowLeftIcon */
+    width: 1.125rem; /* Approx 18px */
+    height: 1.125rem;
+}
+
+.header-title-group {
+    /* This group is now below the back link, aligned left by parent */
+}
+.header-title-group h1 {
+    font-size: 2rem; /* Approx 32px, prominent title */
+    font-weight: 700; /* Bold */
+    color: #111827; /* Very dark gray, almost black */
+    margin-top: 0; /* Reset top margin as it's stacked */
+    margin-bottom: 0.5rem; /* Space between H1 and P */
+    line-height: 1.2;
+}
+.header-title-group p {
+    font-size: 1rem; /* Approx 16px */
+    color: #6b7280; /* Medium gray for subtitle */
+    max-width: 600px; /* Constrain line length for readability */
+    line-height: 1.6;
+}
+
+/* --- Main Content Area & Form Card --- */
+.assign-apps-content-area {
+    /* No specific styling needed here if form card is the only direct child */
+}
+
+.assign-apps-form-card {
+    background-color: #ffffff;
+    padding: 2rem 2.5rem; /* More padding within the card */
+    border-radius: 12px; /* More pronounced rounding */
+    box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Softer, layered shadow */
+    border: 1px solid #e5e7eb; /* Subtle border */
+}
+
+/* --- Form Sections --- */
+.form-section {
+    margin-bottom: 2.5rem; /* Space between sections */
+}
+.form-section:last-of-type {
+    margin-bottom: 1.5rem; /* Less space for the last section before the footer */
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; /* Space between icon and title */
+    margin-bottom: 1.5rem; /* Space below header */
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f3f4f6; /* Very light border */
+}
+.section-header .section-icon { /* For UserGroupIcon, SquaresPlusIcon */
+    width: 1.75rem; /* Approx 28px */
+    height: 1.75rem;
+    color: #007bff; /* Primary color for section icons */
+}
+.section-header h2 {
+    font-size: 1.375rem; /* Approx 22px, more prominent section titles */
+    font-weight: 600;
+    color: #1f2937; /* Dark gray */
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* --- Form Elements --- */
+.form-group {
+    margin-bottom: 1rem; /* Default space below a form group */
+}
+.form-select { /* Styling for the <select> dropdown */
+    width: 100%;
+    padding: 0.875rem 1rem; /* Approx 14px vertical, 16px horizontal padding */
+    font-size: 1rem; /* 16px */
+    line-height: 1.5;
+    border: 1px solid #d1d5db; /* Medium-light gray border */
+    border-radius: 8px; /* Consistent rounded corners */
+    background-color: #fff;
+    color: #1f2937; /* Dark text color */
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    appearance: none; /* Remove default system arrow */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em 1em;
+    cursor: pointer;
+}
+.form-select:focus {
+    border-color: #3b82f6; /* Brighter blue for focus */
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); /* Softer, wider focus ring */
+    outline: none;
+}
+.form-select:disabled {
+    background-color: #f3f4f6; /* Light gray for disabled */
+    color: #9ca3af; /* Muted text for disabled */
+    cursor: not-allowed;
+    border-color: #e5e7eb;
+}
+
+.info-text-alt { /* For "No users/apps available" messages */
+    font-size: 0.9rem;
+    color: #6b7280;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    background-color: #f3f4f6; /* Light gray background */
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    margin-top: 0.5rem; /* Space if it appears after a label or header */
+}
+
+/* --- App Selection Tiles --- */
+.apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Wider tiles */
+    gap: 1.5rem; /* More gap between tiles */
+}
+
+.app-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem; /* Generous padding */
+    background-color: #fff;
+    border: 1px solid #e5e7eb; /* Default border */
+    border-radius: 10px; /* More rounded */
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transition for all properties */
+    text-align: center;
+    position: relative; /* For absolute positioned checkmark */
+    min-height: 140px; /* Ensure tiles have a good minimum height */
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03); /* Very subtle base shadow */
+}
+.app-tile:hover {
+    border-color: #93c5fd; /* Light blue border */
+    transform: translateY(-4px); /* Lift effect */
+    box-shadow: 0 6px 12px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -3px rgba(0, 0, 0, 0.05); /* Enhanced hover shadow */
+}
+.app-tile.selected {
+    border-color: #007bff; /* Primary blue border for selected */
+    background-color: #f0f7ff; /* Very light blue background */
+    box-shadow: 0 0 0 2px #007bff inset, /* Inner ring effect */
+                0 4px 8px -2px rgba(0, 123, 255, 0.15),
+                0 2px 4px -2px rgba(0, 123, 255, 0.1); /* Selected shadow */
+}
+.app-tile.selected:hover {
+    border-color: #0069d9; /* Darker blue on hover if selected */
+}
+
+.app-tile-icon {
+    margin-bottom: 1rem; /* More space below icon */
+}
+.app-tile-icon .generic-app-icon { /* For the SquaresPlusIcon */
+    width: 3rem; /* 48px, larger icon */
+    height: 3rem;
+    color: #3b82f6; /* Nice blue for icon */
+    opacity: 0.9;
+}
+.app-tile-name {
+    font-size: 1rem; /* Clear app name size */
+    font-weight: 500; /* Medium weight */
+    color: #1f2937; /* Dark text */
+    word-break: break-word;
+    line-height: 1.4;
+}
+.selected-checkmark { /* For the CheckCircleIcon */
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 1.5rem; /* Approx 24px */
+    height: 1.5rem;
+    color: #007bff;
+    background-color: #fff; /* White background to stand out */
+    border-radius: 50%;
+    padding: 3px; /* Small padding around the checkmark */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* Subtle shadow for the checkmark itself */
+    opacity: 0; /* Hidden by default */
+    transform: scale(0.8);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.app-tile.selected .selected-checkmark {
+    opacity: 1; /* Show when selected */
+    transform: scale(1);
+}
+.sr-only { /* Hides the actual checkbox input, label is used for interaction */
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;
+}
+
+/* --- Form Footer (Messages & Submit Button) --- */
+.form-footer {
+    margin-top: 2.5rem; /* More space above footer */
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb; /* Separator line */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* Make messages take full width */
+}
+
+.form-message-inline { /* For success/error messages above button */
+    width: 100%; /* Full width */
+    padding: 0.875rem 1.25rem; /* More padding */
+    margin-bottom: 1.25rem; /* Space below message */
+    border-radius: 8px; /* Consistent rounding */
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem; /* Space between icon and text */
+    text-align: left;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05); /* Subtle shadow for messages */
+}
+.form-message-inline.success { background-color: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; } /* Softer green */
+.form-message-inline.error { background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.form-message-inline .message-icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+
+
+.submit-assign-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem; /* Space between icon and text if spinner is shown */
+    padding: 0.875rem 2rem; /* Comfortable padding */
+    font-size: 1rem; /* Standard button text size */
+    font-weight: 600; /* Bolder text */
+    color: #fff;
+    background-color: #007bff; /* Primary action blue */
+    border: none;
+    border-radius: 8px; /* Consistent rounding */
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+    width: auto; /* Allow button to size to content or be set by parent */
+    align-self: flex-end; /* Align button to the right if form-footer was flex row */
+    /* For current column layout of form-footer, this makes it take content width */
+    /* If you want it full width: width: 100%; */
+    min-width: 220px; /* Good minimum width */
+}
+.submit-assign-button:hover:not(:disabled) {
+    background-color: #0069d9; /* Darker blue */
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2); /* Subtle glow */
+}
+.submit-assign-button:active:not(:disabled) {
+    transform: translateY(1px); /* Click press effect */
+}
+.submit-assign-button:focus-visible { /* Modern focus state */
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.4);
+}
+.submit-assign-button:disabled {
+    background-color: #ced4da; /* More distinct disabled state */
+    color: #6c757d;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+.button-spinner-icon { /* For ArrowPathIcon */
+    width: 1.25rem;
+    height: 1.25rem;
+    animation: spin 0.8s linear infinite; /* Slightly faster spin */
+}
