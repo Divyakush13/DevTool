@@ -484,3 +484,26 @@
 .otp-container .submit-button {
     margin-top: 0.5rem;
 }
+
+
+/* Add this to your Login.css file */
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.forgot-password-link {
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  color: var(--primary-blue); /* Use a variable from your stylesheet if available */
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.forgot-password-link:hover {
+  color: var(--primary-blue-hover); /* Use a variable from your stylesheet if available */
+  text-decoration: underline;
+}
