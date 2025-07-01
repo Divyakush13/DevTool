@@ -507,3 +507,554 @@
   color: var(--primary-blue-hover); /* Use a variable from your stylesheet if available */
   text-decoration: underline;
 }
+
+
+
+/* General Page Structure */
+.auth-page-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Left Section */
+.auth-left-section {
+  width: 50%;
+  background-color: rgb(63, 95, 238);
+  color: white;
+  flex: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 4rem;
+}
+
+@media (min-width: 1024px) {
+  .auth-left-section {
+    display: flex;
+  }
+}
+
+.auth-left-content {
+  max-width: 40rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon-wrapper {
+  padding: 0.6rem;
+  background-color: rgba(245, 245, 245, 0.268);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon {
+  width: 2rem;
+  height: 2rem;
+  color: white;
+}
+
+.logo-text {
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+.left-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 1.5rem 0;
+}
+
+.left-description {
+  font-size: 1.125rem;
+  color: #e0e7ff;
+  line-height: 1.6;
+  max-width: 36rem;
+  text-align: left;
+}
+
+.feature-boxes-container {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .feature-boxes-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.feature-box {
+  background-color: #ffffff20;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+}
+
+.feature-box-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.feature-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: white;
+}
+
+.feature-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.feature-description {
+  color: #e0e7ff;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Right Section (Form) */
+.auth-right-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F9FAFB;
+  padding: 1.5rem;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .auth-right-section {
+    width: 50%;
+  }
+}
+
+.auth-form-container {
+  width: 100%;
+  max-width: 28rem;
+  background-color: white;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  animation: slide-in-form 0.3s ease-out;
+}
+
+@keyframes slide-in-form {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Mobile Logo */
+.mobile-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .mobile-logo-container {
+    display: none;
+  }
+}
+
+.mobile-logo-icon-wrapper {
+  padding: 0.6rem;
+  background-color: #4f46e5;
+  border-radius: 0.5rem;
+}
+
+.mobile-logo-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: white;
+}
+
+.mobile-logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Card Header */
+.card-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+  width: 100%;
+}
+
+.form-heading {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1F2937;
+}
+
+.form-subheading {
+  color: #6B7280;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Tabs */
+.tabs-container {
+  width: 100%;
+  margin-bottom: 1.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.tabs-list {
+  display: flex;
+  gap: 2rem;
+  border-bottom: 1px solid #E5E7EB;
+  padding-bottom: 0.5rem;
+}
+
+.tab-trigger {
+  padding: 0.25rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #6B7280;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: -1px;
+}
+
+.tab-trigger.active-tab {
+  color: #3B82F6;
+  border-bottom-color: #3B82F6;
+  font-weight: 600;
+}
+
+.tab-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form Content */
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  animation: fade-in 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.input-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  text-align: left;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #D1D5DB;
+  border-radius: 0.375rem;
+  font-size: 0.95rem;
+  color: #1F2937;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder { color: #9CA3AF; }
+
+.form-input:focus {
+  border-color: #3B82F6;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.form-input:disabled {
+  background-color: #F3F4F6;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.form-input.input-error {
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2) !important;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Submit Button */
+.submit-button {
+  width: 100%;
+  background-color: rgb(63, 95, 238);
+  color: white;
+  padding: 0.8rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.submit-button:hover:not(:disabled) {
+  background-color: rgb(55, 65, 200);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tab Switch Prompt */
+.tab-switch-prompt {
+  margin-top: 1.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6B7280;
+}
+
+.tab-switch-link {
+  color: rgb(63, 95, 238);
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.tab-switch-link:hover:not(:disabled) {
+  color: rgb(37, 99, 235);
+  text-decoration: underline;
+}
+
+/* Message Box */
+.message-box {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  animation: slide-in-notification 0.3s ease-out;
+}
+
+.message-box-icon-wrapper {
+  flex-shrink: 0;
+  margin-right: 0.75rem;
+  padding-top: 2px;
+}
+
+.message-box-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.message-box-content {
+  flex-grow: 1;
+}
+
+.message-box-text {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+@keyframes slide-in-notification {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Password and Forgot Link Styles */
+.password-wrapper { position: relative; }
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.forgot-password-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(63, 95, 238);
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.forgot-password-link:hover:not(.disabled) {
+  color: rgb(37, 99, 235);
+  text-decoration: underline;
+}
+
+.forgot-password-link.disabled {
+  color: #9CA3AF;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.password-input-container { position: relative; display: flex; align-items: center; }
+.password-input-container .form-input { padding-right: 40px; }
+.password-toggle-btn { position: absolute; right: 10px; background: none; border: none; cursor: pointer; padding: 0; }
+.password-toggle-icon { width: 20px; height: 20px; color: #6B7280; }
+.password-toggle-btn:hover .password-toggle-icon { color: #3B82F6; }
+
+/* OTP Form Styles */
+.otp-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fade-in 0.4s ease-out;
+}
+
+.otp-heading-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: rgb(63, 95, 238);
+    margin: 0 auto 0.75rem;
+}
+
+.otp-container .form-subheading {
+    line-height: 1.6;
+}
+
+.user-email-emphasis {
+  color: #1F2937;
+  font-weight: 600;
+}
+
+.otp-input-group {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.otp-input {
+  width: 3rem;
+  height: 3.5rem;
+  font-size: 1.5rem;
+  text-align: center;
+  border: 1px solid #D1D5DB;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  color: #1F2937;
+  transition: all 0.2s ease;
+  -moz-appearance: textfield;
+}
+
+.otp-input::-webkit-outer-spin-button,
+.otp-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.otp-input:focus {
+  border-color: #3B82F6;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+  transform: scale(1.05);
+}
+
+.otp-container .submit-button {
+    margin-top: 0.5rem;
+}
+
+/* --- CORRECTED STYLES FOR PASSWORD GUIDE --- */
+
+.password-strength-guide {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background-color: #f9fafb; /* gray-50 */
+  border-radius: 0.375rem;
+  border: 1px solid #e5e7eb; /* gray-200 */
+}
+
+.password-guide-title {
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  color: #374151; /* gray-700 */
+  margin: 0 0 0.5rem 0;
+}
+
+.password-guide-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* 8px space between items */
+}
+
+.criteria-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem; /* 14px */
+  transition: color 0.2s ease-in-out;
+}
+
+.criteria-icon {
+  /* This is the key fix: explicitly setting the icon size */
+  width: 1rem;  /* 16px */
+  height: 1rem; /* 16px */
+  margin-right: 0.5rem; /* 8px */
+  flex-shrink: 0; /* Prevents the icon from shrinking */
+}
+
+/* Color states for the items */
+.criteria-item.criteria-unmet {
+  color: #6B7280; /* gray-500 */
+}
+
+.criteria-item.criteria-met {
+  color: #16a34a; /* A nice green for success */
+}
