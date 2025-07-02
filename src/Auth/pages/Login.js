@@ -767,7 +767,7 @@ const Login = () => {
           <ul className="password-guide-list">
             <li className="criteria-item criteria-met">
               <OutlineCheckCircleIcon className="criteria-icon" />
-              <span>Great! Your password is secure.</span>
+              <span>Great! Your Password Is Complex.</span>
             </li>
           </ul>
         </div>
