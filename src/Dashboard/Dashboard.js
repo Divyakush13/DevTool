@@ -10,6 +10,35 @@
 // const AUTH_TOKEN_KEY = 'authToken';
 // const USER_DETAILS_KEY = 'loggedInUserDetails';
 
+// // --- NEW: Token Expiration Helper Function ---
+// /**
+//  * Decodes a JWT and checks if its 'exp' (expiration) claim is in the past.
+//  * @param {string | null} token The JWT token string.
+//  * @returns {boolean} True if the token is missing, malformed, or expired.
+//  */
+// const isTokenExpired = (token) => {
+//     if (!token) {
+//         return true; // No token is treated as an expired session.
+//     }
+//     try {
+//         // JWTs are in three parts: header.payload.signature
+//         const payloadBase64 = token.split('.')[1];
+//         if (!payloadBase64) {
+//             return true; // Invalid token format.
+//         }
+//         // Decode the base64 payload
+//         const decodedPayload = JSON.parse(atob(payloadBase64));
+//         // 'exp' is the expiration time in seconds since the epoch.
+//         const expirationTimeInMs = decodedPayload.exp * 1000;
+//         // Check if the current time is past the expiration time.
+//         return Date.now() >= expirationTimeInMs;
+//     } catch (error) {
+//         console.error("Error decoding or checking token expiration:", error);
+//         return true; // Treat any error as a reason to consider the token invalid.
+//     }
+// };
+
+
 // // Define all available applications
 // const ALL_AVAILABLE_APPS = [
 //     { name: 'ZTask', apiKey: 'ZTASK', description: 'Manage tasks efficiently with real-time collaboration.', icon: <CubeIcon className="w-8 h-8" />, isExternal: true, baseUrl: 'http://localhost:3001', externalPath: '/' },
@@ -19,7 +48,7 @@
 //     { name: 'ZAnalytics', apiKey: 'ZANALYTICS', description: 'Visualize your business data and insights.', icon: <BuildingStorefrontIcon className="w-8 h-8" />, isExternal: false, route: '/zanalytics' },
 // ];
  
-// // --- NEW: Skeleton Loader Component ---
+// // --- Skeleton Loader Component ---
 // const DashboardSkeleton = () => (
 //     <main className="dashboard-main-area">
 //         <header className="page-header skeleton-header">
@@ -52,10 +81,26 @@
 //     const [isSuperAdmin, setIsSuperAdmin] = useState(false);
 
 //     useEffect(() => {
-//         // We set loading to true at the start of the effect
 //         setIsLoading(true);
 
 //         const token = localStorage.getItem(AUTH_TOKEN_KEY);
+
+//         // --- UPDATED: Validate token before proceeding ---
+//         if (isTokenExpired(token)) {
+//             // Display the requested alert message
+//             alert("Session is expired. Please log in again.");
+            
+//             // Clean up the expired session from storage and global state
+//             window.loggedInUser = null;
+//             localStorage.removeItem(AUTH_TOKEN_KEY);
+//             localStorage.removeItem(USER_DETAILS_KEY);
+
+//             // Redirect to the login page
+//             navigate('/login');
+//             return; // Stop the effect from running further
+//         }
+
+//         // If token is valid, proceed with loading user details
 //         const storedUserDetailsString = localStorage.getItem(USER_DETAILS_KEY);
 //         let parsedUserDetails = null;
 
@@ -64,17 +109,11 @@
 //                 parsedUserDetails = JSON.parse(storedUserDetailsString);
 //             } catch (e) {
 //                 console.error("Dashboard: Error parsing user details:", e);
-//                 // Clear corrupted session and redirect
 //                 localStorage.clear();
 //                 window.loggedInUser = null;
 //                 navigate('/login');
-//                 return; // Stop execution
+//                 return;
 //             }
-//         }
-
-//         if (!parsedUserDetails || !token) {
-//             navigate('/login');
-//             return; // Stop execution
 //         }
 
 //         setCurrentUser(parsedUserDetails);
@@ -94,11 +133,9 @@
 
 //         setUserApps(permittedApps);
         
-//         // Simulate a network delay to make the shimmer effect visible
-//         // In a real app with API calls, this would not be needed.
 //         setTimeout(() => {
 //             setIsLoading(false);
-//         }, 500); // 0.5 second delay
+//         }, 500);
 
 //     }, [navigate]);
 
@@ -110,6 +147,13 @@
 //     };
 
 //     const handleAppAccess = (app) => {
+//         // First, re-check token expiration before accessing an external app
+//         if (isTokenExpired(localStorage.getItem(AUTH_TOKEN_KEY))) {
+//              alert("Session is expired. Please log in again.");
+//              handleLogout();
+//              return;
+//         }
+
 //         if (app.isExternal) {
 //             const token = localStorage.getItem(AUTH_TOKEN_KEY);
 //             const userDetailsString = localStorage.getItem(USER_DETAILS_KEY);
@@ -129,7 +173,6 @@
 //                     alert("There was an issue preparing your information for the external application.");
 //                 }
 //             } else {
-//                 alert("Session expired. Please log in again.");
 //                 handleLogout();
 //             }
 //         } else if (app.route) {
@@ -161,7 +204,6 @@
 //                 </div>
 //             </nav>
 
-//             {/* --- NEW: Conditional Rendering Logic --- */}
 //             {isLoading ? (
 //                 <DashboardSkeleton />
 //             ) : (
@@ -206,6 +248,7 @@
 // export default Dashboard;
 
 
+
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
@@ -218,7 +261,7 @@ import './Dashboard.css';
 const AUTH_TOKEN_KEY = 'authToken';
 const USER_DETAILS_KEY = 'loggedInUserDetails';
 
-// --- NEW: Token Expiration Helper Function ---
+// --- Token Expiration Helper Function ---
 /**
  * Decodes a JWT and checks if its 'exp' (expiration) claim is in the past.
  * @param {string | null} token The JWT token string.
@@ -226,31 +269,26 @@ const USER_DETAILS_KEY = 'loggedInUserDetails';
  */
 const isTokenExpired = (token) => {
     if (!token) {
-        return true; // No token is treated as an expired session.
+        return true;
     }
     try {
-        // JWTs are in three parts: header.payload.signature
         const payloadBase64 = token.split('.')[1];
         if (!payloadBase64) {
-            return true; // Invalid token format.
+            return true;
         }
-        // Decode the base64 payload
         const decodedPayload = JSON.parse(atob(payloadBase64));
-        // 'exp' is the expiration time in seconds since the epoch.
         const expirationTimeInMs = decodedPayload.exp * 1000;
-        // Check if the current time is past the expiration time.
         return Date.now() >= expirationTimeInMs;
     } catch (error) {
         console.error("Error decoding or checking token expiration:", error);
-        return true; // Treat any error as a reason to consider the token invalid.
+        return true;
     }
 };
 
-
 // Define all available applications
 const ALL_AVAILABLE_APPS = [
-    // { name: 'ZTask', apiKey: 'ZTASK', description: 'Manage tasks efficiently with real-time collaboration.', icon: <CubeIcon className="w-8 h-8" />, isExternal: true, baseUrl: 'http://localhost:3001', externalPath: '/' },
-    { name: 'ZTask', apiKey: 'ZTASK', description: 'Manage tasks efficiently with real-time collaboration.', icon: <CubeIcon className="w-8 h-8" />, isExternal: true, baseUrl: 'https://ztask-dev.zasya.online', externalPath: '/' },
+    { name: 'ZTask', apiKey: 'ZTASK', description: 'Manage tasks efficiently with real-time collaboration.', icon: <CubeIcon className="w-8 h-8" />, isExternal: true, baseUrl: 'http://localhost:3001', externalPath: '/' },
+    // { name: 'ZTask', apiKey: 'ZTASK', description: 'Manage tasks efficiently with real-time collaboration.', icon: <CubeIcon className="w-8 h-8" />, isExternal: true, baseUrl: 'https://ztask-dev.zasya.online', externalPath: '/' },
     { name: 'Order Processing', apiKey: 'ZORDER', description: 'Manage, track, and fulfill customer orders efficiently.', icon: <CubeIcon className="w-8 h-8" />, isExternal: false, route: '/zorder' },    
     { name: 'IT Ticket System', apiKey: 'IT_TICKET_SYSTEM', description: 'Track purchase orders and vendor details.', icon: <ChartBarIcon className="w-8 h-8" />, isExternal: false, route: '/it-ticket-system' },
     { name: 'ZAnalytics', apiKey: 'ZANALYTICS', description: 'Visualize your business data and insights.', icon: <BuildingStorefrontIcon className="w-8 h-8" />, isExternal: false, route: '/zanalytics' },
@@ -293,18 +331,20 @@ const Dashboard = () => {
 
         const token = localStorage.getItem(AUTH_TOKEN_KEY);
 
-        // --- UPDATED: Validate token before proceeding ---
+        // --- UPDATED: Validate token and redirect to external URL if expired ---
         if (isTokenExpired(token)) {
-            // Display the requested alert message
-            alert("Session is expired. Please log in again.");
+            // Optional: Alert the user about the session expiration and redirection.
+            // For a fully silent redirect, you can remove this alert.
+            alert("Your session has expired. You will now be redirected.");
             
-            // Clean up the expired session from storage and global state
+            // Clean up the expired session from storage
             window.loggedInUser = null;
             localStorage.removeItem(AUTH_TOKEN_KEY);
             localStorage.removeItem(USER_DETAILS_KEY);
 
-            // Redirect to the login page
-            navigate('/login');
+            // --- CHANGE: Redirect to the external URL ---
+            window.location.href = 'https://ztools-dev.zasya.online';
+            
             return; // Stop the effect from running further
         }
 
@@ -317,9 +357,8 @@ const Dashboard = () => {
                 parsedUserDetails = JSON.parse(storedUserDetailsString);
             } catch (e) {
                 console.error("Dashboard: Error parsing user details:", e);
-                localStorage.clear();
-                window.loggedInUser = null;
-                navigate('/login');
+                // If details are corrupted, treat as a logout scenario
+                handleLogout();
                 return;
             }
         }
@@ -345,20 +384,23 @@ const Dashboard = () => {
             setIsLoading(false);
         }, 500);
 
-    }, [navigate]);
+    }, [navigate]); // navigate is kept as a dependency, though not used in the expiration path
 
+    // --- UPDATED: handleLogout now redirects to the external URL ---
     const handleLogout = () => {
         window.loggedInUser = null;
         localStorage.removeItem(AUTH_TOKEN_KEY);
         localStorage.removeItem(USER_DETAILS_KEY);
-        navigate('/login');
+        
+        // --- CHANGE: Redirect to the external URL ---
+        window.location.href = 'https://ztools-dev.zasya.online';
     };
 
     const handleAppAccess = (app) => {
-        // First, re-check token expiration before accessing an external app
+        // Re-check token expiration before accessing any app
         if (isTokenExpired(localStorage.getItem(AUTH_TOKEN_KEY))) {
-             alert("Session is expired. Please log in again.");
-             handleLogout();
+             alert("Your session has expired. Please log in again.");
+             handleLogout(); // This will now trigger the external redirect
              return;
         }
 
@@ -381,7 +423,7 @@ const Dashboard = () => {
                     alert("There was an issue preparing your information for the external application.");
                 }
             } else {
-                handleLogout();
+                handleLogout(); // This will now trigger the external redirect
             }
         } else if (app.route) {
             navigate(app.route);
