@@ -561,8 +561,8 @@ const isTokenExpired = (token) => {
 
 // Define all available applications
 const ALL_AVAILABLE_APPS = [
-    // { name: 'ZTask', apiKey: 'ZTASK', description: 'Manage tasks efficiently with real-time collaboration.', icon: <CubeIcon className="w-8 h-8" />, isExternal: true, baseUrl: 'http://localhost:3001', externalPath: '/' },
-    { name: 'ZTask', apiKey: 'ZTASK', description: 'Manage tasks efficiently with real-time collaboration.', icon: <CubeIcon className="w-8 h-8" />, isExternal: true, baseUrl: 'https://ztask-dev.zasya.online', externalPath: '/' },
+    { name: 'ZTask', apiKey: 'ZTASK', description: 'Manage tasks efficiently with real-time collaboration.', icon: <CubeIcon className="w-8 h-8" />, isExternal: true, baseUrl: 'http://localhost:3001', externalPath: '/' },
+    // { name: 'ZTask', apiKey: 'ZTASK', description: 'Manage tasks efficiently with real-time collaboration.', icon: <CubeIcon className="w-8 h-8" />, isExternal: true, baseUrl: 'https://ztask-dev.zasya.online', externalPath: '/' },
     { name: 'Order Processing', apiKey: 'ZORDER', description: 'Manage, track, and fulfill customer orders efficiently.', icon: <CubeIcon className="w-8 h-8" />, isExternal: false, route: '/zorder' },    
     { name: 'IT Ticket System', apiKey: 'IT_TICKET_SYSTEM', description: 'Track purchase orders and vendor details.', icon: <ChartBarIcon className="w-8 h-8" />, isExternal: false, route: '/it-ticket-system' },
     { name: 'ZAnalytics', apiKey: 'ZANALYTICS', description: 'Visualize your business data and insights.', icon: <BuildingStorefrontIcon className="w-8 h-8" />, isExternal: false, route: '/zanalytics' },
