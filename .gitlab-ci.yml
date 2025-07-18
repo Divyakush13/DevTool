@@ -11,6 +11,7 @@ variables:
 stages:
   - build
   - deploy
+  - deploy_2
 
 before_script:
   - docker info
@@ -36,4 +37,31 @@ deploy:
         docker rm ztools-react-frontend || true
         docker load < /home/$SERVER_USER/ztools-react-frontend.tar.gz
         docker run -d --name ztools-react-frontend -p 3000:80 --restart=always ztools-react-frontend
+      EOF
+
+deploy_2:
+  # Assigns this job to the 'deploy_2' stage.
+  stage: deploy_2
+  image: docker:latest
+  # This job also runs only for the 'ZTask_JAVA' branch.
+  only:
+    - ZTask_ZTool_Auth
+  script:
+    - apk add --no-cache openssh sshpass
+    - |
+      # Copy the artifact to the second server, using its specific credentials.
+      sshpass -p "$SERVER2_PASSWORD" scp -o StrictHostKeyChecking=no -P $SERVER2_PORT ZTask_ZTool_Auth.tar.gz $SERVER2_USER@$SERVER_IP:/home/$SERVER2_USER/
+
+      # Connect to the second server and execute the deployment script.
+      sshpass -p "$SERVER2_PASSWORD" ssh -o StrictHostKeyChecking=no -p $SERVER2_PORT $SERVER2_USER@$SERVER_IP << EOF
+        docker stop ZTask_ZTool_Auth || true
+        docker rm ZTask_ZTool_Auth || true
+        docker load < /home/$SERVER2_USER/ZTask_ZTool_Auth.tar.gz
+ 
+       docker run -d \
+          --env-file /home/$SERVER2_USER/ZTask_ZTool_Auth/.env \
+          -p 3010:80 \
+          --name ZTask_ZTool_Auth \
+          --network ztask-network \
+          ZTask_ZTool_Auth
       EOF
