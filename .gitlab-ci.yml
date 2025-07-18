@@ -43,7 +43,7 @@ deploy_2:
   # Assigns this job to the 'deploy_2' stage.
   stage: deploy_2
   image: docker:latest
-  # This job also runs only for the 'ZTask_JAVA' branch.
+  # This job also runs only for the 'ZTask_ZTool_Auth' branch.
   only:
     - ZTask_ZTool_Auth
   script:
