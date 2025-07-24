@@ -1058,3 +1058,42 @@
 .criteria-item.criteria-met {
   color: #16a34a; /* A nice green for success */
 }
+
+
+
+/* OTP Timer */
+.otp-timer {
+  font-size: 0.875rem; /* 14px */
+  color: #6B7280; /* gray-500 */
+  margin-top: 0.5rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Resend OTP Button */
+.resend-otp-button {
+  width: 100%;
+  background-color: transparent;
+  color: rgb(63, 95, 238);
+  padding: 0.8rem;
+  border: 1px solid rgb(63, 95, 238);
+  border-radius: 0.375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  margin-top: 1rem;
+}
+
+.resend-otp-button:hover:not(:disabled) {
+  background-color: rgb(63, 95, 238);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.resend-otp-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: #9CA3AF; /* gray-400 */
+  border-color: #9CA3AF;
+}
