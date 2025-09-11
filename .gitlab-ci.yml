@@ -11,8 +11,8 @@ variables:
 stages:
   - build
   # - deploy
-  # - deploy_2
-  - deploy_3
+  - deploy_2
+  # - deploy_3
 
 before_script:
   - docker info
@@ -92,7 +92,7 @@ deploy_3:
         docker load < /home/$SERVER3_USER/ztools-react-frontend-prod.tar.gz
       
         echo "Starting new container on port 4001..."
-        docker run -d --env-file /home/$SERVER3_USER/ztools-react-frontend-prod/.env -p 4001:80 --name ztools-react-frontend-prod --network ztask-network ztools-react-frontend-prod
+        docker run -d --env-file /home/$SERVER3_USER/ztools-react-frontend-prod/.env -p 4000:80 --name ztools-react-frontend-prod --network ztask-network ztools-react-frontend-prod
         echo "Current running containers:"
         docker ps
       
