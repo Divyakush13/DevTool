@@ -10,8 +10,9 @@ variables:
 
 stages:
   - build
-  - deploy
+  # - deploy
   # - deploy_2
+  - deploy_3
 
 before_script:
   - docker info
@@ -25,19 +26,19 @@ build:
     paths:
       - ztools-react-frontend.tar.gz
 
-deploy:
-  stage: deploy
-  image: docker:latest
-  script:
-    - apk add --no-cache openssh sshpass
-    - |
-      sshpass -p "$SERVER_PASSWORD" scp -o StrictHostKeyChecking=no -P $SERVER_PORT ztools-react-frontend.tar.gz $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/
-      sshpass -p "$SERVER_PASSWORD" ssh -o StrictHostKeyChecking=no -p $SERVER_PORT $SERVER_USER@$SERVER_IP << EOF
-        docker stop ztools-react-frontend || true
-        docker rm ztools-react-frontend || true
-        docker load < /home/$SERVER_USER/ztools-react-frontend.tar.gz
-        docker run -d --name ztools-react-frontend -p 3000:80 --restart=always ztools-react-frontend
-      EOF
+# deploy:
+#   stage: deploy
+#   image: docker:latest
+#   script:
+#     - apk add --no-cache openssh sshpass
+#     - |
+#       sshpass -p "$SERVER_PASSWORD" scp -o StrictHostKeyChecking=no -P $SERVER_PORT ztools-react-frontend.tar.gz $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/
+#       sshpass -p "$SERVER_PASSWORD" ssh -o StrictHostKeyChecking=no -p $SERVER_PORT $SERVER_USER@$SERVER_IP << EOF
+#         docker stop ztools-react-frontend || true
+#         docker rm ztools-react-frontend || true
+#         docker load < /home/$SERVER_USER/ztools-react-frontend.tar.gz
+#         docker run -d --name ztools-react-frontend -p 3000:80 --restart=always ztools-react-frontend
+#       EOF
 
 
 
@@ -67,3 +68,34 @@ deploy:
 #           --network ztask-network \
 #           ztools-react-frontend
 #       EOF
+
+
+
+deploy_3:
+  stage: deploy_3
+  image: docker:latest
+  only:
+    - ztask-react-frontend-prod
+  script:
+    - apk add --no-cache openssh sshpass
+    - |
+      sshpass -p "$SERVER3_PASSWORD" scp -o StrictHostKeyChecking=no -P $SERVER3_PORT ztask-react-frontend-prod.tar.gz $SERVER3_USER@$SERVER_IP:/home/$SERVER3_USER/
+    - |
+      sshpass -p "$SERVER3_PASSWORD" ssh -o StrictHostKeyChecking=no -p $SERVER3_PORT $SERVER3_USER@$SERVER_IP << EOF
+        echo "Stopping existing 'ztask-react-frontend-prod' container if running..."
+        docker ps -a --filter "name=ztask-react-frontend-prod" --format "{{.ID}}: {{.Status}}" || true
+
+        docker stop ztask-react-prod || echo "Container not running, continuing..."
+        docker rm ztask-react-frontend-prod || echo "Container already removed or does not exist, continuing..."
+      
+        echo "Loading new image from tar.gz..."
+        docker load < /home/$SERVER3_USER/ztask-react-frontend-prod.tar.gz
+      
+        echo "Starting new container on port 4001..."
+        docker run -d --env-file /home/$SERVER3_USER/ztask-react-frontend-prod/.env -p 4001:80 --name ztask-react-frontend-prod --network ztask-network ztask-react-frontend
+
+        echo "Current running containers:"
+        docker ps
+
+        echo "Deployment to server completed."
+      EOF
