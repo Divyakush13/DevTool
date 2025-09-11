@@ -11,8 +11,8 @@ variables:
 stages:
   - build
   # - deploy
-  - deploy_2
-  # - deploy_3
+  # - deploy_2
+  - deploy_3
 
 before_script:
   - docker info
