@@ -75,7 +75,7 @@ deploy_3:
   stage: deploy_3
   image: docker:latest
   only:
-    - ztask-react-frontend-prod
+    - ztask-react-frontend
   script:
     - apk add --no-cache openssh sshpass
     - |
